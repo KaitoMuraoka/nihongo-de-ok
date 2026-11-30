@@ -1,0 +1,9 @@
+{
+  "name": "nihongo-de-ok",
+  "version": "0.1.0",
+  "description": "Claude Code が英語で応答したら、日本語で書き直させる Stop フック / Makes Claude Code rewrite English replies in Japanese",
+  "author": {
+    "name": "KaitoMuraoka"
+  },
+  "license": "MIT"
+}

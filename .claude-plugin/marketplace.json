@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "nihongo-de-ok",
+  "description": "Claude Code が英語で応答したら、日本語で書き直させるプラグイン",
+  "owner": {
+    "name": "KaitoMuraoka"
+  },
+  "plugins": [
+    {
+      "name": "nihongo-de-ok",
+      "description": "Claude Code が英語で応答したら、日本語で書き直させる Stop フック",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

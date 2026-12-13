@@ -15,11 +15,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-        python-version: ["3.9", "3.x"]
-        exclude:
-          # actions/setup-python は macOS (arm64) 向けの 3.9 を配布していない
+        include:
+          - os: ubuntu-latest
+            python-version: "3.x"
           - os: macos-latest
+            python-version: "3.x"
+          # macOS 標準の python3（Xcode Command Line Tools）は 3.9 なので、3.9 でも確認する。
+          # actions/setup-python は Ubuntu 26.04 と macOS (arm64) 向けの 3.9 を配布していないため、
+          # Ubuntu 24.04 で実行する。
+          - os: ubuntu-24.04
             python-version: "3.9"
     steps:
       - uses: actions/checkout@v7

@@ -35,7 +35,7 @@ Stop フックで最後の応答を判定し、日本語でなければ終了を
 
 ## 動作確認
 
-英語判定だけを手早く確かめるときは、セルフテストを実行します。
+言語の判定だけを手早く確かめるときは、セルフテストを実行します。
 
 ```
 python3 hooks/nihongo-de-ok.py --selftest
@@ -89,7 +89,7 @@ A reply with at least 20 Japanese characters, less than 10% of which are kana, i
 
 ### Testing
 
-For a quick check of the English detection only, run the self-test:
+For a quick check of the language detection only, run the self-test:
 
 ```
 python3 hooks/nihongo-de-ok.py --selftest

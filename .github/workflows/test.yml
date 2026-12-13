@@ -1,0 +1,35 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.9", "3.x"]
+        exclude:
+          # actions/setup-python は macOS (arm64) 向けの 3.9 を配布していない
+          - os: macos-latest
+            python-version: "3.9"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validate JSON
+        run: |
+          for f in hooks/hooks.json .claude-plugin/*.json; do
+            python -m json.tool "$f" > /dev/null
+          done
+      - name: Run tests
+        run: python -m unittest discover -s tests -v

@@ -33,9 +33,19 @@ Stop フックで最後の応答を判定し、英語なら終了をブロック
 
 ## 動作確認
 
+英語判定だけを手早く確かめるときは、セルフテストを実行します。
+
 ```
 python3 hooks/nihongo-de-ok.py --selftest
 ```
+
+フックの入出力と transcript の読み込みまで含めたテストは、次のコマンドで実行します。
+
+```
+python3 -m unittest discover -s tests -v
+```
+
+main ブランチへの push と pull request のたびに、GitHub Actions が同じテストを実行します。
 
 ---
 
@@ -73,8 +83,18 @@ Japanese sentences use several characters per word, so a Japanese reply that men
 - Replies are blocked even when you explicitly ask Claude to answer in English.
 - Subagent replies are not checked.
 
-### Self-test
+### Testing
+
+For a quick check of the English detection only, run the self-test:
 
 ```
 python3 hooks/nihongo-de-ok.py --selftest
 ```
+
+To also test the hook's input and output and the transcript parsing, run:
+
+```
+python3 -m unittest discover -s tests -v
+```
+
+GitHub Actions runs the same tests on every push to main and on every pull request.

@@ -35,9 +35,19 @@ Stop フックで最後の応答を判定し、日本語でなければ終了を
 
 ## 動作確認
 
+言語の判定だけを手早く確かめるときは、セルフテストを実行します。
+
 ```
 python3 hooks/nihongo-de-ok.py --selftest
 ```
+
+フックの入出力と transcript の読み込みまで含めたテストは、次のコマンドで実行します。
+
+```
+python3 -m unittest discover -s tests -v
+```
+
+main ブランチへの push と pull request のたびに、GitHub Actions が同じテストを実行します。
 
 ---
 
@@ -77,8 +87,18 @@ A reply with at least 20 Japanese characters, less than 10% of which are kana, i
 - A Japanese reply that is almost all kanji with very little kana, such as a list of place names or terms, may be misjudged as Chinese.
 - Subagent replies are not checked.
 
-### Self-test
+### Testing
+
+For a quick check of the language detection only, run the self-test:
 
 ```
 python3 hooks/nihongo-de-ok.py --selftest
 ```
+
+To also test the hook's input and output and the transcript parsing, run:
+
+```
+python3 -m unittest discover -s tests -v
+```
+
+GitHub Actions runs the same tests on every push to main and on every pull request.

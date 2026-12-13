@@ -10,7 +10,7 @@ CLAUDE.md で日本語での応答を指示していても英語などの応答�
 Claude Code で次のコマンドを実行します。
 
 ```
-/plugin marketplace add <このリポジトリのパスまたは URL>
+/plugin marketplace add KaitoMuraoka/nihongo-de-ok
 /plugin install nihongo-de-ok@nihongo-de-ok
 ```
 
@@ -63,7 +63,7 @@ This plugin is meant for people who use Claude Code in Japanese and keep getting
 Run these commands in Claude Code:
 
 ```
-/plugin marketplace add <path or URL of this repository>
+/plugin marketplace add KaitoMuraoka/nihongo-de-ok
 /plugin install nihongo-de-ok@nihongo-de-ok
 ```
 
